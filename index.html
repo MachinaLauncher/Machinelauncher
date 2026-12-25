@@ -115,7 +115,7 @@
 
     <script>
         const user = "MachinaLauncher";
-        const repo = "MachinaLauncher.github.io"; 
+        const repo = "Machinelauncher"; 
         
         const host = ["api", "github", "com"].join(".");
         const apiUrl = "https://" + host + "/repos/" + user + "/" + repo + "/releases";
@@ -142,7 +142,7 @@
         btn.addEventListener("click", (e) => {
             if (!apkReady) {
                 e.preventDefault();
-                alert("APK dosyası henüz bulunamadı. GitHub Releases kısmına yüklediğinden ve kodun içindeki repo adının doğru olduğundan emin ol.");
+                alert("APK dosyası yükleniyor, birkaç saniye bekleyip tekrar dene.");
                 return;
             }
             btn.innerText = "DOWNLOADING...";
