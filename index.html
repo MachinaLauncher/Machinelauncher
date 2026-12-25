@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Machina Launcher | Android Minecraft Java Launcher</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body {
+            background: radial-gradient(circle at top, #0d1b2a 0%, #050a11 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+        }
+        .card {
+            background: rgba(16, 28, 45, 0.65);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            border-radius: 24px;
+            padding: 40px 25px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 0 40px rgba(0, 229, 255, 0.12);
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(0, 229, 255, 0.15);
+            color: #00e5ff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 18px;
+            border: 1px solid rgba(0, 229, 255, 0.3);
+        }
+        h1 {
+            font-size: 2.4rem;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            background: linear-gradient(90deg, #ffffff, #00e5ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        p {
+            color: #b0c4de;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        .btn-download {
+            display: inline-block;
+            background: linear-gradient(135deg, #00b4d8, #00e5ff);
+            color: #050a11;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.1rem;
+            padding: 16px 36px;
+            border-radius: 14px;
+            box-shadow: 0 0 25px rgba(0, 229, 255, 0.45);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 35px rgba(0, 229, 255, 0.7);
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 35px;
+            text-align: left;
+        }
+        .feat-box {
+            background: rgba(255, 255, 255, 0.04);
+            padding: 15px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .feat-box h3 { color: #00e5ff; font-size: 0.95rem; margin-bottom: 5px; }
+        .feat-box span { color: #8da2b5; font-size: 0.85rem; }
+        footer { margin-top: 25px; font-size: 0.85rem; color: #5c7080; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="badge" id="version-badge">v1.4.1.4 • Android (ARM64)</div>
+        <h1>MACHINA LAUNCHER</h1>
+        <p>A next-generation Minecraft: Java Edition launcher for Android featuring a modern UI and built-in Modrinth & CurseForge support.</p>
+        
+        <a href="#download" id="dl-btn" class="btn-download" download="MachinaLauncher.apk">DOWNLOAD</a>
+
+        <div class="features">
+            <div class="feat-box">
+                <h3>Modern UI</h3>
+                <span>Custom cyber-blue glassmorphism design built for touch controls.</span>
+            </div>
+            <div class="feat-box">
+                <h3>Built-in Mod Menu</h3>
+                <span>One-click mod and shader installation via Modrinth & CurseForge.</span>
+            </div>
+            <div class="feat-box">
+                <h3>High Performance</h3>
+                <span>Full compatibility with Fabric, Forge, Quilt, and OptiFine.</span>
+            </div>
+        </div>
+    </div>
+    <footer>© 2026 Machina Launcher • Open Source (GPL-3.0)</footer>
+
+    <script>
+        const user = "MachinaLauncher";
+        const repo = "MachinaLauncher.github.io"; 
+        
+        const host = ["api", "github", "com"].join(".");
+        const apiUrl = "https://" + host + "/repos/" + user + "/" + repo + "/releases";
+        const btn = document.getElementById("dl-btn");
+        let apkReady = false;
+
+        fetch(apiUrl)
+            .then(res => res.json())
+            .then(releases => {
+                if (Array.isArray(releases) && releases.length > 0) {
+                    const latest = releases[0];
+                    if (latest.tag_name) {
+                        document.getElementById("version-badge").innerText = latest.tag_name + " • Android (ARM64)";
+                    }
+                    const apk = latest.assets && latest.assets.find(a => a.name.endsWith(".apk"));
+                    if (apk) {
+                        btn.href = apk.browser_download_url;
+                        apkReady = true;
+                    }
+                }
+            })
+            .catch(() => {});
+
+        btn.addEventListener("click", (e) => {
+            if (!apkReady) {
+                e.preventDefault();
+                alert("APK dosyası henüz bulunamadı. GitHub Releases kısmına yüklediğinden ve kodun içindeki repo adının doğru olduğundan emin ol.");
+                return;
+            }
+            btn.innerText = "DOWNLOADING...";
+            setTimeout(() => { btn.innerText = "DOWNLOAD"; }, 3000);
+        });
+    </script>
+</body>
+</html>
